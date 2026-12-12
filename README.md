@@ -1,2 +1,3 @@
 # armadillo
-C Collections Library
+C Collections Library\
+100% Organic Handmade
