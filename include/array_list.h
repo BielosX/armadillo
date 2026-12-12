@@ -7,13 +7,14 @@
 struct ArrayList {
   uint64_t capacity;
   uint64_t size;
+  size_t item_size;
   void *items;
 };
 
 struct ArrayList *new_array_list_with_capacity(size_t item_size,
                                                uint64_t capacity);
 void destroy_array_list(struct ArrayList *list);
-void array_list_add(struct ArrayList *list, size_t item_size, void *item);
-void *array_list_get(struct ArrayList *list, size_t item_size, uint64_t index);
+void array_list_add(struct ArrayList *list, void *item);
+void *array_list_get(struct ArrayList *list, uint64_t index);
 
 #endif
