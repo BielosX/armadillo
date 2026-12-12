@@ -54,22 +54,23 @@ void *array_list_get(struct ArrayList *list, uint64_t index) {
 }
 
 struct ArrayListIterator *new_array_list_iterator(struct ArrayList *list) {
-    struct ArrayListIterator* iterator = (struct ArrayListIterator*)malloc(sizeof(struct ArrayListIterator));
-    iterator->list = list;
-    iterator->index = 0;
-    return iterator;
+  struct ArrayListIterator *iterator =
+      (struct ArrayListIterator *)malloc(sizeof(struct ArrayListIterator));
+  iterator->list = list;
+  iterator->index = 0;
+  return iterator;
 }
 
 void destroy_array_list_iterator(struct ArrayListIterator *iterator) {
-    free(iterator);
+  free(iterator);
 }
 
 bool array_list_iterator_has_next(struct ArrayListIterator *iterator) {
-    return iterator->index < iterator->list->size;
+  return iterator->index < iterator->list->size;
 }
 
-void* array_list_iterator_next(struct ArrayListIterator *iterator) {
-    void* ptr = array_list_get(iterator->list, iterator->index);
-    iterator->index++;
-    return ptr;
+void *array_list_iterator_next(struct ArrayListIterator *iterator) {
+  void *ptr = array_list_get(iterator->list, iterator->index);
+  iterator->index++;
+  return ptr;
 }

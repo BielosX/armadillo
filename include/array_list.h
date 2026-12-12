@@ -18,13 +18,13 @@ void array_list_add(struct ArrayList *list, void *item);
 void *array_list_get(struct ArrayList *list, uint64_t index);
 
 struct ArrayListIterator {
-    struct ArrayList* list;
-    uint64_t index;
+  struct ArrayList *list;
+  uint64_t index;
 };
 
 struct ArrayListIterator *new_array_list_iterator(struct ArrayList *list);
 void destroy_array_list_iterator(struct ArrayListIterator *iterator);
 bool array_list_iterator_has_next(struct ArrayListIterator *iterator);
-void* array_list_iterator_next(struct ArrayListIterator *iterator);
+void *array_list_iterator_next(struct ArrayListIterator *iterator);
 
 #endif
