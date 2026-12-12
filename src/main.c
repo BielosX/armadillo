@@ -1,20 +1,35 @@
 #include "array_list.h"
+#include "linked_list.h"
 #include <stdio.h>
 
 int main() {
-  struct ArrayList *list = new_array_list_with_capacity(sizeof(int), 8);
-  int value = 5;
-  array_list_add(list, &value);
-  value = 7;
-  array_list_add(list, &value);
-  value = 9;
-  array_list_add(list, &value);
-  struct ArrayListIterator *iterator = new_array_list_iterator(list);
-  while (array_list_iterator_has_next(iterator)) {
-    int *next = (int *)array_list_iterator_next(iterator);
+  struct ArrayList *array_list = new_array_list_with_capacity(sizeof(int), 8);
+  array_list_add(array_list, &(int){5});
+  array_list_add(array_list, &(int){7});
+  array_list_add(array_list, &(int){9});
+  struct ArrayListIterator *array_list_iterator =
+      new_array_list_iterator(array_list);
+  while (array_list_iterator_has_next(array_list_iterator)) {
+    int *next = (int *)array_list_iterator_next(array_list_iterator);
     printf("%d\n", *next);
   }
-  destroy_array_list_iterator(iterator);
-  destroy_array_list(list);
+  destroy_array_list_iterator(array_list_iterator);
+  destroy_array_list(array_list);
+
+  struct LinkedList *linked_list = new_linked_list(sizeof(int));
+  linked_list_add_last(linked_list, &(int){11});
+  linked_list_add_last(linked_list, &(int){12});
+  linked_list_add_last(linked_list, &(int){13});
+  printf("linked list size: %llu\n", linked_list->size);
+  printf("head: %d\n", *(int *)linked_list->head->item);
+  printf("tail: %d\n", *(int *)linked_list->tail->item);
+  struct LinkedListIterator *linked_list_iterator =
+      new_linked_list_iterator(linked_list);
+  while (linked_list_iterator_has_next(linked_list_iterator)) {
+    int *next = (int *)linked_list_iterator_next(linked_list_iterator);
+    printf("%d\n", *next);
+  }
+  destroy_linked_list_iterator(linked_list_iterator);
+  destroy_linked_list(linked_list);
   return 0;
 }

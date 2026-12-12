@@ -9,4 +9,5 @@ target_sources(Armadillo
   PRIVATE
     src/main.c
     src/array_list.c
+    src/linked_list.c
 )
