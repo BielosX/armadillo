@@ -9,9 +9,12 @@ int main() {
   array_list_add(list, &value);
   value = 9;
   array_list_add(list, &value);
-  for (int x = 0; x < list->size; x++) {
-    printf("%d\n", *((int *)array_list_get(list, x)));
+  struct ArrayListIterator *iterator = new_array_list_iterator(list);
+  while(array_list_iterator_has_next(iterator)) {
+      int *next = (int*)array_list_iterator_next(iterator);
+      printf("%d\n", *next);
   }
+  destroy_array_list_iterator(iterator);
   destroy_array_list(list);
   return 0;
 }
