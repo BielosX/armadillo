@@ -1,6 +1,7 @@
 #ifndef __ARRAY_LIST_H__
 #define __ARRAY_LIST_H__
 
+#include "comparator.h"
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -9,6 +10,7 @@ struct ArrayList {
   uint64_t size;
   size_t item_size;
   void *items;
+  Comparator comparator;
 };
 
 struct ArrayList *new_array_list_with_capacity(size_t item_size,
@@ -16,6 +18,7 @@ struct ArrayList *new_array_list_with_capacity(size_t item_size,
 void destroy_array_list(struct ArrayList *list);
 void array_list_add(struct ArrayList *list, void *item);
 void *array_list_get(struct ArrayList *list, uint64_t index);
+bool array_list_contains(struct ArrayList *list, void *value);
 
 struct ArrayListIterator {
   struct ArrayList *list;

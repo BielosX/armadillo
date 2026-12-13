@@ -1,4 +1,5 @@
 #include "array_list.h"
+#include "comparator.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,6 +18,7 @@ struct ArrayList *new_array_list_with_capacity(size_t item_size,
     return NULL;
   }
   list->size = 0;
+  list->comparator = same_address_comparator;
   list->item_size = item_size;
   list->capacity = capacity;
   list->items = malloc((size_t)capacity * item_size);
@@ -51,6 +53,16 @@ void *array_list_get(struct ArrayList *list, uint64_t index) {
     return NULL;
   }
   return get_item_address(list, index);
+}
+
+bool array_list_contains(struct ArrayList *list, void *value) {
+  for (uint64_t idx = 0; idx < list->size; idx++) {
+    void *item = array_list_get(list, idx);
+    if (list->comparator(item, value)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 struct ArrayListIterator *new_array_list_iterator(struct ArrayList *list) {

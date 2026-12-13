@@ -1,4 +1,5 @@
 #include "linked_list.h"
+#include "comparator.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,6 +10,7 @@ struct LinkedList *new_linked_list(size_t item_size) {
   if (list == NULL) {
     return NULL;
   }
+  list->comparator = same_address_comparator;
   list->item_size = item_size;
   list->size = 0;
   list->head = NULL;
@@ -67,6 +69,17 @@ void linked_list_add_first(struct LinkedList *list, void *item) {
     list->head = list_item;
   }
   list->size++;
+}
+
+bool linked_list_contains(struct LinkedList *list, void *value) {
+  struct LinkedListItem *current = list->head;
+  while (current != NULL) {
+    if (list->comparator(current->item, value)) {
+      return true;
+    }
+    current = current->next;
+  }
+  return false;
 }
 
 struct LinkedListIterator *new_linked_list_iterator(struct LinkedList *list) {

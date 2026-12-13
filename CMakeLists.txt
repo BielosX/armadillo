@@ -8,6 +8,7 @@ target_include_directories(Armadillo PRIVATE include)
 target_sources(Armadillo
   PRIVATE
     src/main.c
+    src/comparator.c
     src/array_list.c
     src/linked_list.c
 )
