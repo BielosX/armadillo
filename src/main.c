@@ -35,6 +35,9 @@ int main() {
   printf("linked list size: %llu\n", linked_list->size);
   printf("head: %d\n", *(int *)linked_list->head->item);
   printf("tail: %d\n", *(int *)linked_list->tail->item);
+  printf("Value at index 0: %d\n", *(int *)linked_list_get(linked_list, 0));
+  printf("Value at index 1: %d\n", *(int *)linked_list_get(linked_list, 1));
+  printf("Value at index 2: %d\n", *(int *)linked_list_get(linked_list, 2));
   struct LinkedListIterator *linked_list_iterator =
       new_linked_list_iterator(linked_list);
   while (linked_list_iterator_has_next(linked_list_iterator)) {

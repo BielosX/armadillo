@@ -1,5 +1,6 @@
 #include "linked_list.h"
 #include "comparator.h"
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -80,6 +81,20 @@ bool linked_list_contains(struct LinkedList *list, void *value) {
     current = current->next;
   }
   return false;
+}
+
+void *linked_list_get(struct LinkedList *list, uint64_t index) {
+  struct LinkedListItem *current = list->head;
+  for (uint64_t idx = 0; idx < index; idx++) {
+    if (current == NULL) {
+      break;
+    }
+    current = current->next;
+  }
+  if (current != NULL) {
+    return current->item;
+  }
+  return NULL;
 }
 
 struct LinkedListIterator *new_linked_list_iterator(struct LinkedList *list) {
