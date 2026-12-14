@@ -14,19 +14,6 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(UnityTest xxHash)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 project(Armadillo)
-add_executable(Armadillo)
-set_property(TARGET Armadillo PROPERTY C_STANDARD 23)
-target_include_directories(Armadillo PRIVATE include)
-target_sources(Armadillo
-  PRIVATE
-    src/main.c
-    src/comparator.c
-    src/array_list.c
-    src/linked_list.c
-)
-
-include(CTest)
-add_custom_target(BuildTest)
 add_library(ArmadilloLib)
 set_property(TARGET ArmadilloLib PROPERTY C_STANDARD 23)
 target_include_directories(ArmadilloLib PRIVATE include)
@@ -36,6 +23,9 @@ target_sources(ArmadilloLib
     src/array_list.c
     src/linked_list.c
 )
+
+include(CTest)
+add_custom_target(BuildTest)
 add_dependencies(BuildTest ArmadilloLib)
 set(tests
   test_array_list
