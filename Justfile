@@ -4,11 +4,17 @@ fmt:
     clang-format --verbose \
         --style=LLVM \
         --sort-includes \
-        -i src/*.c include/*.h
+        -i src/*.c include/*.h test/*.c
 
 build:
     cmake -D CMAKE_C_COMPILER="{{cc}}" -B build
-    cmake --build build
+    cmake --build build --target Armadillo
+    cp build/compile_commands.json {{justfile_directory()}}
+
+test:
+    cmake -D CMAKE_C_COMPILER="{{cc}}" -B build
+    cmake --build build --target BuildTest
+    cmake --build build --target test
     cp build/compile_commands.json {{justfile_directory()}}
 
 clean:
