@@ -65,6 +65,13 @@ bool array_list_contains(struct ArrayList *list, void *value) {
   return false;
 }
 
+void array_list_set(struct ArrayList *list, void *item, uint64_t index) {
+  if (index < list->size) {
+    void *entry = array_list_get(list, index);
+    memcpy(entry, item, list->item_size);
+  }
+}
+
 struct ArrayListIterator *new_array_list_iterator(struct ArrayList *list) {
   struct ArrayListIterator *iterator =
       (struct ArrayListIterator *)malloc(sizeof(struct ArrayListIterator));

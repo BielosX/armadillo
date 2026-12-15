@@ -105,6 +105,14 @@ void test_linked_list_remove_last_should_remove_the_last_element() {
   free(item);
 }
 
+void test_linked_list_set_should_change_the_value() {
+  linked_list_add_last(list, &(int){10});
+  linked_list_add_last(list, &(int){20});
+  linked_list_add_last(list, &(int){30});
+  linked_list_set(list, &(int){100}, 1);
+  TEST_ASSERT_EQUAL_INT(100, *(int *)linked_list_get(list, 1));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_new_linked_list_should_init_linked_list);
@@ -120,5 +128,6 @@ int main() {
   RUN_TEST(
       test_linked_list_remove_last_should_return_last_item_if_list_not_empty);
   RUN_TEST(test_linked_list_remove_last_should_remove_the_last_element);
+  RUN_TEST(test_linked_list_set_should_change_the_value);
   return UNITY_END();
 }

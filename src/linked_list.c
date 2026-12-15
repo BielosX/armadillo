@@ -142,6 +142,21 @@ void *linked_list_remove_first(struct LinkedList *list) {
   return NULL;
 }
 
+void linked_list_set(struct LinkedList *list, void *item, uint64_t index) {
+  struct LinkedListItem *current = list->head;
+  uint64_t idx = 0;
+  if (index >= list->size) {
+    return;
+  }
+  while (current != NULL && idx < index) {
+    current = current->next;
+    idx++;
+  }
+  if (current != NULL) {
+    memcpy(current->item, item, list->item_size);
+  }
+}
+
 struct LinkedListIterator *new_linked_list_iterator(struct LinkedList *list) {
   struct LinkedListIterator *iterator =
       (struct LinkedListIterator *)malloc(sizeof(struct LinkedListIterator));

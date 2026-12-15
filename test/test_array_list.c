@@ -67,6 +67,14 @@ void test_array_list_iterator_next_should_return_the_next_item() {
   TEST_ASSERT_EQUAL_INT(10, *(int *)array_list_iterator_next(iterator));
 }
 
+void test_array_list_set_should_change_the_value() {
+  array_list_add(list, &(int){10});
+  array_list_add(list, &(int){12});
+  array_list_add(list, &(int){14});
+  array_list_set(list, &(int){100}, 1);
+  TEST_ASSERT_EQUAL_INT(100, *(int *)array_list_get(list, 1));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_new_array_list_with_capacity_should_create_the_list);
@@ -78,5 +86,6 @@ int main() {
   RUN_TEST(
       test_array_list_iterator_has_next_should_return_true_when_items_available);
   RUN_TEST(test_array_list_iterator_next_should_return_the_next_item);
+  RUN_TEST(test_array_list_set_should_change_the_value);
   return UNITY_END();
 }
