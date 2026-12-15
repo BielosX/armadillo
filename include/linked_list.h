@@ -24,6 +24,8 @@ void linked_list_add_last(struct LinkedList *list, void *item);
 void linked_list_add_first(struct LinkedList *list, void *item);
 bool linked_list_contains(struct LinkedList *list, void *value);
 void *linked_list_get(struct LinkedList *list, uint64_t index);
+void *linked_list_remove_last(struct LinkedList *list);
+void *linked_list_remove_first(struct LinkedList *list);
 
 struct LinkedListIterator {
   struct LinkedList *list;

@@ -97,6 +97,51 @@ void *linked_list_get(struct LinkedList *list, uint64_t index) {
   return NULL;
 }
 
+void *linked_list_remove_last(struct LinkedList *list) {
+  struct LinkedListItem *current = list->head;
+  if (current == NULL) {
+    return NULL;
+  }
+  if (list->size == 1) {
+    void *item = current->item;
+    free(current);
+    list->head = NULL;
+    list->tail = NULL;
+    list->size = 0;
+    return item;
+  }
+  while (current != NULL && current->next != NULL &&
+         current->next != list->tail) {
+    current = current->next;
+  }
+  void *item = current->next->item;
+  free(current->next);
+  current->next = NULL;
+  list->size--;
+  list->tail = current;
+  return item;
+}
+
+void *linked_list_remove_first(struct LinkedList *list) {
+  struct LinkedListItem *head = list->head;
+  if (head != NULL && head == list->tail) {
+    void *item = head->item;
+    free(head);
+    list->head = NULL;
+    list->tail = NULL;
+    list->size = 0;
+    return item;
+  }
+  if (head != NULL) {
+    void *item = head->item;
+    list->head = head->next;
+    free(head);
+    list->size--;
+    return item;
+  }
+  return NULL;
+}
+
 struct LinkedListIterator *new_linked_list_iterator(struct LinkedList *list) {
   struct LinkedListIterator *iterator =
       (struct LinkedListIterator *)malloc(sizeof(struct LinkedListIterator));

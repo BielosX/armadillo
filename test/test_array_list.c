@@ -2,21 +2,22 @@
 #include "unity.h"
 #include "unity_internals.h"
 
-static struct ArrayList *list;
-static struct ArrayListIterator *iterator;
+struct ArrayList *list;
+struct ArrayListIterator *iterator;
+
+bool compare_int(void *left, void *right) {
+  return *(int *)left == *(int *)right;
+}
 
 void setUp() {
   list = new_array_list_with_capacity(sizeof(int), 8);
+  list->comparator = compare_int;
   iterator = new_array_list_iterator(list);
 }
 
 void tearDown() {
   destroy_array_list_iterator(iterator);
   destroy_array_list(list);
-}
-
-bool compare_int(void *left, void *right) {
-  return *(int *)left == *(int *)right;
 }
 
 void test_new_array_list_with_capacity_should_create_the_list() {
@@ -36,13 +37,11 @@ void test_array_list_add_should_append_item() {
 }
 
 void test_array_list_contains_should_return_true_when_value_found() {
-  list->comparator = compare_int;
   array_list_add(list, &(int){10});
   TEST_ASSERT_TRUE(array_list_contains(list, &(int){10}));
 }
 
 void test_array_list_contains_should_return_false_when_value_not_found() {
-  list->comparator = compare_int;
   array_list_add(list, &(int){15});
   TEST_ASSERT_FALSE(array_list_contains(list, &(int){10}));
 }
