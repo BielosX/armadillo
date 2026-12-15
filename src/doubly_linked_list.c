@@ -1,0 +1,80 @@
+#include "doubly_linked_list.h"
+#include <__stdarg_va_list.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct DoublyLinkedList *new_doubly_linked_list(size_t item_size) {
+  struct DoublyLinkedList *list =
+      (struct DoublyLinkedList *)malloc(sizeof(struct DoublyLinkedList));
+  if (list == NULL) {
+    return NULL;
+  }
+  list->item_size = item_size;
+  list->size = 0;
+  list->head = NULL;
+  list->tail = NULL;
+  return list;
+}
+
+void destroy_doubly_linked_list(struct DoublyLinkedList *list) {
+  struct DoublyLinkedListItem *current = list->head;
+  while (current != NULL) {
+    struct DoublyLinkedListItem *next = current->next;
+    free(current->item);
+    free(current);
+    current = next;
+  }
+  free(list);
+}
+
+void doubly_linked_list_add_last(struct DoublyLinkedList *list, void *value) {
+  struct DoublyLinkedListItem *item = (struct DoublyLinkedListItem *)malloc(
+      sizeof(struct DoublyLinkedListItem));
+  if (item == NULL) {
+    return;
+  }
+  item->next = NULL;
+  item->prev = NULL;
+  item->item = malloc(list->item_size);
+  if (item->item == NULL) {
+    free(item);
+    return;
+  }
+  memcpy(item->item, value, list->item_size);
+  if (list->size == 0) {
+    list->head = item;
+    list->tail = item;
+  } else {
+    struct DoublyLinkedListItem *tail = list->tail;
+    item->prev = tail;
+    tail->next = item;
+    list->tail = item;
+  }
+  list->size++;
+}
+
+struct DoublyLinkedList *doubly_linked_list_of(size_t item_size, uint64_t count,
+                                               ...) {
+  struct DoublyLinkedList *list = new_doubly_linked_list(item_size);
+  va_list args;
+  va_start(args, count);
+  for (uint64_t idx = 0; idx < count; idx++) {
+    void *v = va_arg(args, void *);
+    doubly_linked_list_add_last(list, v);
+  }
+  va_end(args);
+  return list;
+}
+
+void *doubly_linked_list_get(struct DoublyLinkedList *list, uint64_t index) {
+  struct DoublyLinkedListItem *current = list->head;
+  if (index >= list->size) {
+    return NULL;
+  }
+  for (uint64_t idx = 0; idx < index; idx++) {
+    current = current->next;
+  }
+  return current->item;
+}

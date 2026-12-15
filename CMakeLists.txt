@@ -22,6 +22,7 @@ target_sources(ArmadilloLib
     src/comparator.c
     src/array_list.c
     src/linked_list.c
+    src/doubly_linked_list.c
 )
 
 include(CTest)
@@ -30,6 +31,7 @@ add_dependencies(BuildTest ArmadilloLib)
 set(tests
   test_array_list
   test_linked_list
+  test_doubly_linked_list
 )
 foreach(test IN LISTS tests)
   add_executable(${test} test/${test}.c)
