@@ -78,3 +78,55 @@ void *doubly_linked_list_get(struct DoublyLinkedList *list, uint64_t index) {
   }
   return current->item;
 }
+
+void doubly_linked_list_set(struct DoublyLinkedList *list, void *value,
+                            uint64_t index) {
+  void *item = doubly_linked_list_get(list, index);
+  if (item != NULL) {
+    memcpy(item, value, list->item_size);
+  }
+}
+
+void *doubly_linked_list_remove_last(struct DoublyLinkedList *list) {
+    if (list->size == 0) {
+        return NULL;
+    }
+    if (list->size == 1) {
+        void *item = list->tail->item;
+        free(list->tail);
+        list->tail = NULL;
+        list->head = NULL;
+        list->size = 0;
+        return item;
+    }
+    struct DoublyLinkedListItem *tail = list->tail;
+    struct DoublyLinkedListItem *prev = tail->prev;
+    void *item = tail->item;
+    free(tail);
+    list->tail = prev;
+    prev->next = NULL;
+    list->size--;
+    return item;
+}
+
+void *doubly_linked_list_remove_first(struct DoublyLinkedList *list) {
+    if (list->size == 0) {
+        return NULL;
+    }
+    if (list->size == 1) {
+        void *item = list->head->item;
+        free(list->head);
+        list->tail = NULL;
+        list->head = NULL;
+        list->size = 0;
+        return item;
+    }
+    struct DoublyLinkedListItem *head = list->head;
+    struct DoublyLinkedListItem *next = head->next;
+    void *item = head->item;
+    free(head);
+    list->head = next;
+    next->prev = NULL;
+    list->size--;
+    return item;
+}

@@ -23,5 +23,9 @@ void doubly_linked_list_add_last(struct DoublyLinkedList *list, void *value);
 struct DoublyLinkedList *doubly_linked_list_of(size_t item_size, uint64_t count,
                                                ...);
 void *doubly_linked_list_get(struct DoublyLinkedList *list, uint64_t index);
+void doubly_linked_list_set(struct DoublyLinkedList *list, void *item,
+                            uint64_t index);
+void *doubly_linked_list_remove_last(struct DoublyLinkedList *list);
+void *doubly_linked_list_remove_first(struct DoublyLinkedList *list);
 
 #endif
