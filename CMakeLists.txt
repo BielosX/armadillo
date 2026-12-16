@@ -10,35 +10,44 @@ FetchContent_Declare(
   xxHash
   GIT_REPOSITORY https://github.com/Cyan4973/xxHash.git
   GIT_TAG        c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0 # v0.8.4
+  SOURCE_SUBDIR /build/cmake
 )
+
 FetchContent_MakeAvailable(UnityTest xxHash)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(BUILD_SHARED_LIBS OFF)
+set(XXHASH_BUILD_XXHSUM OFF)
 project(Armadillo)
-add_library(ArmadilloLib)
-set_property(TARGET ArmadilloLib PROPERTY C_STANDARD 23)
-target_include_directories(ArmadilloLib PRIVATE include)
-target_sources(ArmadilloLib
+add_library(Armadillo)
+set_property(TARGET Armadillo PROPERTY C_STANDARD 23)
+target_include_directories(Armadillo PRIVATE include)
+target_include_directories(Armadillo PRIVATE ${xxHash_SOURCE_DIR})
+target_link_libraries(Armadillo PRIVATE xxHash::xxhash)
+target_sources(Armadillo
   PRIVATE
     src/comparator.c
     src/array_list.c
     src/linked_list.c
     src/doubly_linked_list.c
+    src/hash_code.c
+    src/hash_map.c
 )
 
 include(CTest)
 add_custom_target(BuildTest)
-add_dependencies(BuildTest ArmadilloLib)
+add_dependencies(BuildTest Armadillo)
 set(tests
   test_array_list
   test_linked_list
   test_doubly_linked_list
+  test_hash_map
 )
 foreach(test IN LISTS tests)
   add_executable(${test} test/${test}.c)
   target_include_directories(${test} PRIVATE include)
   set_property(TARGET ${test} PROPERTY C_STANDARD 23)
   target_link_libraries(${test} unity)
-  target_link_libraries(${test} ArmadilloLib)
+  target_link_libraries(${test} Armadillo)
   add_test(NAME ${test} COMMAND ${test})
   add_dependencies(BuildTest ${test})
 endforeach()

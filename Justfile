@@ -8,7 +8,7 @@ fmt:
 
 build:
     cmake -D CMAKE_C_COMPILER="{{cc}}" -B build
-    cmake --build build --target ArmadilloLib
+    cmake --build build --target Armadillo
     cp build/compile_commands.json {{justfile_directory()}}
 
 test:

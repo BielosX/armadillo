@@ -1,11 +1,12 @@
 #include "array_list.h"
-#include "unity.h"
-#include "unity_internals.h"
+#include "unused.h"
+#include <unity.h>
 
 struct ArrayList *list;
 struct ArrayListIterator *iterator;
 
-bool compare_int(void *left, void *right) {
+bool compare_int(void *left, void *right, void *context) {
+  UNUSED(context);
   return *(int *)left == *(int *)right;
 }
 

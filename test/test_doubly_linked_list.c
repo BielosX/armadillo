@@ -1,5 +1,4 @@
 #include "doubly_linked_list.h"
-#include "unity_internals.h"
 #include <unity.h>
 
 static struct DoublyLinkedList *list;
@@ -33,43 +32,43 @@ void test_doubly_linked_list_set_should_update_the_value() {
 }
 
 void test_doubly_linked_list_remove_last_should_remove_the_only_item() {
-    doubly_linked_list_add_last(list, &(int){10});
-    void *item = doubly_linked_list_remove_last(list);
-    TEST_ASSERT_NOT_NULL(item);
-    TEST_ASSERT_EQUAL_UINT64(0, list->size);
-    TEST_ASSERT_NULL(list->head);
-    TEST_ASSERT_NULL(list->tail);
-    free(item);
+  doubly_linked_list_add_last(list, &(int){10});
+  void *item = doubly_linked_list_remove_last(list);
+  TEST_ASSERT_NOT_NULL(item);
+  TEST_ASSERT_EQUAL_UINT64(0, list->size);
+  TEST_ASSERT_NULL(list->head);
+  TEST_ASSERT_NULL(list->tail);
+  free(item);
 }
 
 void test_doubly_linked_list_remove_last_should_return_last_element() {
-    doubly_linked_list_add_last(list, &(int){10});
-    doubly_linked_list_add_last(list, &(int){20});
-    void *item = doubly_linked_list_remove_last(list);
-    TEST_ASSERT_NOT_NULL(item);
-    TEST_ASSERT_NULL(list->tail->next);
-    TEST_ASSERT_EQUAL_INT(20, *(int*)item);
-    free(item);
+  doubly_linked_list_add_last(list, &(int){10});
+  doubly_linked_list_add_last(list, &(int){20});
+  void *item = doubly_linked_list_remove_last(list);
+  TEST_ASSERT_NOT_NULL(item);
+  TEST_ASSERT_NULL(list->tail->next);
+  TEST_ASSERT_EQUAL_INT(20, *(int *)item);
+  free(item);
 }
 
 void test_doubly_linked_list_remove_first_should_remove_the_only_item() {
-    doubly_linked_list_add_last(list, &(int){10});
-    void *item = doubly_linked_list_remove_first(list);
-    TEST_ASSERT_NOT_NULL(item);
-    TEST_ASSERT_EQUAL_UINT64(0, list->size);
-    TEST_ASSERT_NULL(list->head);
-    TEST_ASSERT_NULL(list->tail);
-    free(item);
+  doubly_linked_list_add_last(list, &(int){10});
+  void *item = doubly_linked_list_remove_first(list);
+  TEST_ASSERT_NOT_NULL(item);
+  TEST_ASSERT_EQUAL_UINT64(0, list->size);
+  TEST_ASSERT_NULL(list->head);
+  TEST_ASSERT_NULL(list->tail);
+  free(item);
 }
 
 void test_doubly_linked_list_remove_first_should_return_first_element() {
-    doubly_linked_list_add_last(list, &(int){10});
-    doubly_linked_list_add_last(list, &(int){20});
-    void *item = doubly_linked_list_remove_first(list);
-    TEST_ASSERT_NOT_NULL(item);
-    TEST_ASSERT_NULL(list->head->prev);
-    TEST_ASSERT_EQUAL_INT(10, *(int*)item);
-    free(item);
+  doubly_linked_list_add_last(list, &(int){10});
+  doubly_linked_list_add_last(list, &(int){20});
+  void *item = doubly_linked_list_remove_first(list);
+  TEST_ASSERT_NOT_NULL(item);
+  TEST_ASSERT_NULL(list->head->prev);
+  TEST_ASSERT_EQUAL_INT(10, *(int *)item);
+  free(item);
 }
 
 int main() {
