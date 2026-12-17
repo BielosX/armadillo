@@ -28,4 +28,20 @@ void doubly_linked_list_set(struct DoublyLinkedList *list, void *item,
 void *doubly_linked_list_remove_last(struct DoublyLinkedList *list);
 void *doubly_linked_list_remove_first(struct DoublyLinkedList *list);
 
+struct DoublyLinkedListIterator {
+  struct DoublyLinkedList *list;
+  struct DoublyLinkedListItem *current;
+  struct DoublyLinkedListItem *last_returned;
+};
+
+struct DoublyLinkedListIterator *
+new_doubly_linked_list_iterator(struct DoublyLinkedList *list);
+void destroy_doubly_linked_list_iterator(
+    struct DoublyLinkedListIterator *iterator);
+bool doubly_linked_list_iterator_has_next(
+    struct DoublyLinkedListIterator *iterator);
+void *
+doubly_linked_list_iterator_next(struct DoublyLinkedListIterator *iterator);
+void doubly_linked_list_remove(struct DoublyLinkedListIterator *iterator);
+
 #endif

@@ -129,3 +129,59 @@ void *doubly_linked_list_remove_first(struct DoublyLinkedList *list) {
   list->size--;
   return item;
 }
+
+struct DoublyLinkedListIterator *
+new_doubly_linked_list_iterator(struct DoublyLinkedList *list) {
+  struct DoublyLinkedListIterator *iterator =
+      (struct DoublyLinkedListIterator *)malloc(
+          sizeof(struct DoublyLinkedListIterator));
+  if (iterator == NULL) {
+    return NULL;
+  }
+  iterator->list = list;
+  iterator->current = list->head;
+  iterator->last_returned = NULL;
+  return iterator;
+}
+
+void destroy_doubly_linked_list_iterator(
+    struct DoublyLinkedListIterator *iterator) {
+  free(iterator);
+}
+
+bool doubly_linked_list_iterator_has_next(
+    struct DoublyLinkedListIterator *iterator) {
+  return iterator->current != NULL;
+}
+
+void *
+doubly_linked_list_iterator_next(struct DoublyLinkedListIterator *iterator) {
+  if (iterator->current != NULL) {
+    iterator->last_returned = iterator->current;
+    void *item = iterator->current->item;
+    iterator->current = iterator->current->next;
+    return item;
+  }
+  return NULL;
+}
+
+void doubly_linked_list_remove(struct DoublyLinkedListIterator *iterator) {
+  if (iterator->last_returned != NULL) {
+    struct DoublyLinkedListItem *item = iterator->last_returned;
+    if (item->prev != NULL && item->next != NULL) {
+      item->prev->next = item->next;
+      item->next->prev = item->prev;
+    } else if (item->prev != NULL) {
+      item->prev->next = NULL;
+      iterator->list->tail = item->prev;
+    } else if (item->next != NULL) {
+      item->next->prev = NULL;
+      iterator->list->head = item->next;
+    } else {
+      iterator->list->head = NULL;
+      iterator->list->tail = NULL;
+    }
+    iterator->list->size--;
+    iterator->last_returned = NULL;
+  }
+}

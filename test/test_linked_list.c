@@ -3,7 +3,6 @@
 #include <unity.h>
 
 struct LinkedList *list;
-struct LinkedListIterator *iterator;
 
 bool compare_int(void *left, void *right, void *context) {
   UNUSED(context);
@@ -13,13 +12,9 @@ bool compare_int(void *left, void *right, void *context) {
 void setUp() {
   list = new_linked_list(sizeof(int));
   list->comparator = compare_int;
-  iterator = new_linked_list_iterator(list);
 }
 
-void tearDown() {
-  destroy_linked_list_iterator(iterator);
-  destroy_linked_list(list);
-}
+void tearDown() { destroy_linked_list(list); }
 
 void test_new_linked_list_should_init_linked_list() {
   struct LinkedList *list = new_linked_list(sizeof(int));
