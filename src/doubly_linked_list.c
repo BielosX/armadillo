@@ -1,4 +1,5 @@
 #include "doubly_linked_list.h"
+#include "comparator.h"
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -14,6 +15,7 @@ struct DoublyLinkedList *new_doubly_linked_list(size_t item_size) {
   list->size = 0;
   list->head = NULL;
   list->tail = NULL;
+  list->comparator = same_address_comparator;
   return list;
 }
 
@@ -130,6 +132,24 @@ void *doubly_linked_list_remove_first(struct DoublyLinkedList *list) {
   return item;
 }
 
+bool doubly_linked_list_contains(struct DoublyLinkedList *list, void *value) {
+  struct DoublyLinkedListItem *current = list->head;
+  while (current != NULL) {
+    if (list->comparator(current->item, value, list)) {
+      return true;
+    }
+    current = current->next;
+  }
+  return false;
+}
+
+void init_doubly_linked_list_iterator(struct DoublyLinkedListIterator *iterator,
+                                      struct DoublyLinkedList *list) {
+  iterator->list = list;
+  iterator->current = list->head;
+  iterator->last_returned = NULL;
+}
+
 struct DoublyLinkedListIterator *
 new_doubly_linked_list_iterator(struct DoublyLinkedList *list) {
   struct DoublyLinkedListIterator *iterator =
@@ -138,9 +158,7 @@ new_doubly_linked_list_iterator(struct DoublyLinkedList *list) {
   if (iterator == NULL) {
     return NULL;
   }
-  iterator->list = list;
-  iterator->current = list->head;
-  iterator->last_returned = NULL;
+  init_doubly_linked_list_iterator(iterator, list);
   return iterator;
 }
 

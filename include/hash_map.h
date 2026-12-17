@@ -1,13 +1,11 @@
 #ifndef __HASH_MAP_H__
 #define __HASH_MAP_H__
 
-#include "array_list.h"
 #include "comparator.h"
+#include "doubly_linked_list.h"
 #include "hash_code.h"
 #include <stdint.h>
 #include <stdlib.h>
-
-#define HASH_MAP_BUCKET_LIST_INIT_CAPACITY 8
 
 struct HashMapEntry {
   void *key;
@@ -21,7 +19,7 @@ struct HashMap {
   size_t value_size;
   HashCodeFunc hash_code;
   Comparator key_comparator;
-  struct ArrayList **bucket;
+  struct DoublyLinkedList **bucket;
 };
 
 struct HashMap *new_hash_map_with_bucket_size(size_t key_size,
