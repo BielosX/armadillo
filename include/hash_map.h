@@ -28,5 +28,6 @@ struct HashMap *new_hash_map_with_bucket_size(size_t key_size,
 void destroy_hash_map(struct HashMap *map);
 void hash_map_put(struct HashMap *map, void *key, void *value);
 void *hash_map_get(struct HashMap *map, void *key);
+struct HashMapEntry *hash_map_get_entry(struct HashMap *map, void *key);
 
 #endif

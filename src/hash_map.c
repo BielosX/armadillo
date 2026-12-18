@@ -81,7 +81,7 @@ void hash_map_put(struct HashMap *map, void *key, void *value) {
   map->size++;
 }
 
-void *hash_map_get(struct HashMap *map, void *key) {
+struct HashMapEntry *hash_map_get_entry(struct HashMap *map, void *key) {
   uint64_t bucket_idx = map->hash_code(key, map->key_size) % map->bucket_size;
   struct DoublyLinkedList *bucket_entry = map->bucket[bucket_idx];
   if (bucket_entry != NULL) {
@@ -90,9 +90,17 @@ void *hash_map_get(struct HashMap *map, void *key) {
     while (doubly_linked_list_iterator_has_next(&iterator)) {
       struct HashMapEntry *entry = doubly_linked_list_iterator_next(&iterator);
       if (map->key_comparator(entry->key, key, map)) {
-        return entry->value;
+        return entry;
       }
     }
   }
   return NULL;
+}
+
+void *hash_map_get(struct HashMap *map, void *key) {
+  struct HashMapEntry *entry = hash_map_get_entry(map, key);
+  if (entry == NULL) {
+    return NULL;
+  }
+  return entry->value;
 }
