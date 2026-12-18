@@ -135,7 +135,7 @@ void *doubly_linked_list_remove_first(struct DoublyLinkedList *list) {
 bool doubly_linked_list_contains(struct DoublyLinkedList *list, void *value) {
   struct DoublyLinkedListItem *current = list->head;
   while (current != NULL) {
-    if (list->comparator(current->item, value, list)) {
+    if (list->comparator(current->item, value)) {
       return true;
     }
     current = current->next;

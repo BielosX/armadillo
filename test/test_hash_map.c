@@ -1,12 +1,10 @@
 #include "hash_map.h"
 #include "unity_internals.h"
-#include "unused.h"
 #include <unity.h>
 
 static struct HashMap *map;
 
-bool compare_int(void *left, void *right, void *context) {
-  UNUSED(context);
+bool compare_int(void *left, void *right) {
   return *(int *)left == *(int *)right;
 }
 
@@ -33,10 +31,16 @@ void test_hash_map_get_should_return_null_when_key_not_found() {
   TEST_ASSERT_NULL(hash_map_get(map, &(int){5}));
 }
 
+void test_hash_map_contains_key_should_return_false_when_key_not_found() {
+  hash_map_put(map, &(int){2}, &(int){10});
+  TEST_ASSERT_FALSE(hash_map_contains_key(map, &(int){100}));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_new_hash_map_with_bucket_size_should_return_new_hash_map);
   RUN_TEST(test_hash_map_get_should_returned_saved_item);
   RUN_TEST(test_hash_map_get_should_return_null_when_key_not_found);
+  RUN_TEST(test_hash_map_contains_key_should_return_false_when_key_not_found);
   return UNITY_END();
 }

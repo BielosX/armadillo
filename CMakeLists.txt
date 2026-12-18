@@ -31,6 +31,7 @@ target_sources(Armadillo
     src/doubly_linked_list.c
     src/hash_code.c
     src/hash_map.c
+    src/hash_set.c
 )
 
 include(CTest)
@@ -41,6 +42,7 @@ set(tests
   test_linked_list
   test_doubly_linked_list
   test_hash_map
+  test_hash_set
 )
 foreach(test IN LISTS tests)
   add_executable(${test} test/${test}.c)

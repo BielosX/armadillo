@@ -75,7 +75,7 @@ void linked_list_add_first(struct LinkedList *list, void *item) {
 bool linked_list_contains(struct LinkedList *list, void *value) {
   struct LinkedListItem *current = list->head;
   while (current != NULL) {
-    if (list->comparator(current->item, value, list)) {
+    if (list->comparator(current->item, value)) {
       return true;
     }
     current = current->next;

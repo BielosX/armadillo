@@ -29,5 +29,6 @@ void destroy_hash_map(struct HashMap *map);
 void hash_map_put(struct HashMap *map, void *key, void *value);
 void *hash_map_get(struct HashMap *map, void *key);
 struct HashMapEntry *hash_map_get_entry(struct HashMap *map, void *key);
+bool hash_map_contains_key(struct HashMap *map, void *key);
 
 #endif

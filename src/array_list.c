@@ -58,7 +58,7 @@ void *array_list_get(struct ArrayList *list, uint64_t index) {
 bool array_list_contains(struct ArrayList *list, void *value) {
   for (uint64_t idx = 0; idx < list->size; idx++) {
     void *item = array_list_get(list, idx);
-    if (list->comparator(item, value, list)) {
+    if (list->comparator(item, value)) {
       return true;
     }
   }

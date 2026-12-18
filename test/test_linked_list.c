@@ -1,11 +1,9 @@
 #include "linked_list.h"
-#include "unused.h"
 #include <unity.h>
 
 struct LinkedList *list;
 
-bool compare_int(void *left, void *right, void *context) {
-  UNUSED(context);
+bool compare_int(void *left, void *right) {
   return *(int *)left == *(int *)right;
 }
 

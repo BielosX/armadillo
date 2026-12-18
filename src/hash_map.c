@@ -3,15 +3,22 @@
 #include "doubly_linked_list.h"
 #include "hash_code.h"
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-static bool hash_map_entry_key_comparator(void *left, void *right,
-                                          void *context) {
-  struct HashMapEntry *l = (struct HashMapEntry *)left;
-  struct HashMapEntry *r = (struct HashMapEntry *)right;
-  struct HashMap *map = (struct HashMap *)context;
-  return map->key_comparator(l->key, r->key, context);
+static bool bucket_list_contains(struct DoublyLinkedList *bucket,
+                                 struct HashMap *map, void *key) {
+  struct DoublyLinkedListIterator iterator;
+  init_doubly_linked_list_iterator(&iterator, bucket);
+  while (doubly_linked_list_iterator_has_next(&iterator)) {
+    struct HashMapEntry *entry =
+        (struct HashMapEntry *)doubly_linked_list_iterator_next(&iterator);
+    if (map->key_comparator(entry->key, key)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 struct HashMap *new_hash_map_with_bucket_size(size_t key_size,
@@ -60,23 +67,25 @@ void hash_map_put(struct HashMap *map, void *key, void *value) {
   struct DoublyLinkedList *bucket_entry = map->bucket[bucket_idx];
   if (bucket_entry == NULL) {
     bucket_entry = new_doubly_linked_list(sizeof(struct HashMapEntry));
-    bucket_entry->comparator = hash_map_entry_key_comparator;
     map->bucket[bucket_idx] = bucket_entry;
   }
-  if (doubly_linked_list_contains(bucket_entry, key)) {
+  if (bucket_list_contains(bucket_entry, map, key)) {
     return;
   }
   struct HashMapEntry entry;
+  memset(&entry, 0, sizeof(struct HashMapEntry));
   entry.key = malloc(map->key_size);
   if (entry.key == NULL) {
     return;
   }
-  entry.value = malloc(map->value_size);
-  if (entry.value == NULL) {
-    return;
-  }
   memcpy(entry.key, key, map->key_size);
-  memcpy(entry.value, value, map->value_size);
+  if (map->value_size > 0) {
+    entry.value = malloc(map->value_size);
+    if (entry.value == NULL) {
+      return;
+    }
+    memcpy(entry.value, value, map->value_size);
+  }
   doubly_linked_list_add_last(bucket_entry, &entry);
   map->size++;
 }
@@ -89,7 +98,7 @@ struct HashMapEntry *hash_map_get_entry(struct HashMap *map, void *key) {
     init_doubly_linked_list_iterator(&iterator, bucket_entry);
     while (doubly_linked_list_iterator_has_next(&iterator)) {
       struct HashMapEntry *entry = doubly_linked_list_iterator_next(&iterator);
-      if (map->key_comparator(entry->key, key, map)) {
+      if (map->key_comparator(entry->key, key)) {
         return entry;
       }
     }
@@ -103,4 +112,8 @@ void *hash_map_get(struct HashMap *map, void *key) {
     return NULL;
   }
   return entry->value;
+}
+
+bool hash_map_contains_key(struct HashMap *map, void *key) {
+  return hash_map_get_entry(map, key) != NULL;
 }
