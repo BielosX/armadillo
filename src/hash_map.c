@@ -7,6 +7,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+static inline uint64_t get_bucket_index(struct HashMap *map, void *key) {
+  return map->hash_code(key, map->key_size) % map->bucket_size;
+}
+
 static bool bucket_list_contains(struct DoublyLinkedList *bucket,
                                  struct HashMap *map, void *key) {
   struct DoublyLinkedListIterator iterator;
@@ -63,7 +67,7 @@ void destroy_hash_map(struct HashMap *map) {
 }
 
 void hash_map_put(struct HashMap *map, void *key, void *value) {
-  uint64_t bucket_idx = map->hash_code(key, map->key_size) % map->bucket_size;
+  uint64_t bucket_idx = get_bucket_index(map, key);
   struct DoublyLinkedList *bucket_entry = map->bucket[bucket_idx];
   if (bucket_entry == NULL) {
     bucket_entry = new_doubly_linked_list(sizeof(struct HashMapEntry));
@@ -116,4 +120,25 @@ void *hash_map_get(struct HashMap *map, void *key) {
 
 bool hash_map_contains_key(struct HashMap *map, void *key) {
   return hash_map_get_entry(map, key) != NULL;
+}
+
+void hash_map_remove(struct HashMap *map, void *key) {
+  uint64_t bucket_idx = get_bucket_index(map, key);
+  struct DoublyLinkedList *bucket_entry = map->bucket[bucket_idx];
+  if (bucket_entry != NULL) {
+    struct DoublyLinkedListIterator iterator;
+    init_doubly_linked_list_iterator(&iterator, bucket_entry);
+    while (doubly_linked_list_iterator_has_next(&iterator)) {
+      struct HashMapEntry *entry = doubly_linked_list_iterator_next(&iterator);
+      if (map->key_comparator(entry->key, key)) {
+        doubly_linked_list_remove(&iterator);
+        map->size--;
+        if (bucket_entry->size == 0) {
+          destroy_doubly_linked_list(bucket_entry);
+          map->bucket[bucket_idx] = NULL;
+        }
+        return;
+      }
+    }
+  }
 }

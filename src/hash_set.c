@@ -32,3 +32,7 @@ bool hash_set_contains(struct HashSet *set, void *item) {
 }
 
 uint64_t hash_set_get_size(struct HashSet *set) { return set->map->size; }
+
+void hash_set_remove(struct HashSet *set, void *item) {
+  hash_map_remove(set->map, item);
+}

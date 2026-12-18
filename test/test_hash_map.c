@@ -36,11 +36,21 @@ void test_hash_map_contains_key_should_return_false_when_key_not_found() {
   TEST_ASSERT_FALSE(hash_map_contains_key(map, &(int){100}));
 }
 
+void test_hash_map_remove_should_remove_key() {
+  hash_map_put(map, &(int){2}, &(int){10});
+  hash_map_put(map, &(int){4}, &(int){10});
+  hash_map_remove(map, &(int){4});
+  TEST_ASSERT_EQUAL_UINT64(1, map->size);
+  void *item = hash_map_get(map, &(int){4});
+  TEST_ASSERT_NULL(item);
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_new_hash_map_with_bucket_size_should_return_new_hash_map);
   RUN_TEST(test_hash_map_get_should_returned_saved_item);
   RUN_TEST(test_hash_map_get_should_return_null_when_key_not_found);
   RUN_TEST(test_hash_map_contains_key_should_return_false_when_key_not_found);
+  RUN_TEST(test_hash_map_remove_should_remove_key);
   return UNITY_END();
 }
