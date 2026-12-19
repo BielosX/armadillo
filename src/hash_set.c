@@ -8,7 +8,7 @@ struct HashSet *new_hash_set(size_t entry_size, Comparator comparator) {
   if (set == NULL) {
     return NULL;
   }
-  struct HashMap *map = new_hash_map_with_bucket_size(entry_size, 0, 16);
+  struct HashMap *map = new_hash_map_with_capacity(entry_size, 0, 16);
   if (map == NULL) {
     free(set);
     return NULL;
