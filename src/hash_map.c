@@ -25,6 +25,67 @@ static bool bucket_list_contains(struct DoublyLinkedList *bucket,
   return false;
 }
 
+static void destroy_buckets(struct DoublyLinkedList **buckets, uint64_t size) {
+  for (uint64_t idx = 0; idx < size; idx++) {
+    struct DoublyLinkedList *list = buckets[idx];
+    if (list != NULL) {
+      struct DoublyLinkedListIterator iterator;
+      init_doubly_linked_list_iterator(&iterator, list);
+      while (doubly_linked_list_iterator_has_next(&iterator)) {
+        struct HashMapEntry *entry =
+            doubly_linked_list_iterator_next(&iterator);
+        free(entry->key);
+        free(entry->value);
+      }
+      destroy_doubly_linked_list(list);
+    }
+  }
+}
+
+static void hash_map_bucket_put(struct DoublyLinkedList **buckets,
+                                struct HashMap *map, void *key, void *value) {
+  uint64_t bucket_idx = get_bucket_index(map, key);
+  struct DoublyLinkedList *bucket = buckets[bucket_idx];
+  if (bucket == NULL) {
+    bucket = new_doubly_linked_list(sizeof(struct HashMapEntry));
+    buckets[bucket_idx] = bucket;
+  }
+  if (bucket_list_contains(bucket, map, key)) {
+    return;
+  }
+  struct HashMapEntry entry;
+  memset(&entry, 0, sizeof(struct HashMapEntry));
+  entry.key = malloc(map->key_size);
+  if (entry.key == NULL) {
+    return;
+  }
+  memcpy(entry.key, key, map->key_size);
+  if (map->value_size > 0) {
+    entry.value = malloc(map->value_size);
+    if (entry.value == NULL) {
+      return;
+    }
+    memcpy(entry.value, value, map->value_size);
+  }
+  doubly_linked_list_add_last(bucket, &entry);
+  map->size++;
+}
+
+static void rehash(struct HashMap *map) {
+  uint64_t new_capacity = map->capacity << 1;
+  struct DoublyLinkedList **new_buckets = (struct DoublyLinkedList **)malloc(
+      sizeof(struct DoublyLinkedList *) * new_capacity);
+  struct HashMapIterator iterator;
+  init_hash_map_iterator(&iterator, map);
+  while (hash_map_iterator_next(&iterator)) {
+    struct HashMapEntry *entry = hash_map_iterator_next(&iterator);
+    hash_map_bucket_put(new_buckets, map, entry->key, entry->value);
+  }
+  destroy_buckets(map->buckets, map->capacity);
+  map->capacity = new_capacity;
+  map->buckets = new_buckets;
+}
+
 struct HashMap *new_hash_map_with_capacity(size_t key_size, size_t value_size,
                                            uint64_t capacity) {
   if (capacity == 0) {
@@ -48,50 +109,16 @@ struct HashMap *new_hash_map_with_capacity(size_t key_size, size_t value_size,
 }
 
 void destroy_hash_map(struct HashMap *map) {
-  for (uint64_t idx = 0; idx < map->capacity; idx++) {
-    struct DoublyLinkedList *list = map->buckets[idx];
-    if (list != NULL) {
-      struct DoublyLinkedListIterator iterator;
-      init_doubly_linked_list_iterator(&iterator, list);
-      while (doubly_linked_list_iterator_has_next(&iterator)) {
-        struct HashMapEntry *entry =
-            doubly_linked_list_iterator_next(&iterator);
-        free(entry->key);
-        free(entry->value);
-      }
-      destroy_doubly_linked_list(list);
-    }
-  }
+  destroy_buckets(map->buckets, map->capacity);
   free(map->buckets);
   free(map);
 }
 
 void hash_map_put(struct HashMap *map, void *key, void *value) {
-  uint64_t bucket_idx = get_bucket_index(map, key);
-  struct DoublyLinkedList *bucket = map->buckets[bucket_idx];
-  if (bucket == NULL) {
-    bucket = new_doubly_linked_list(sizeof(struct HashMapEntry));
-    map->buckets[bucket_idx] = bucket;
+  hash_map_bucket_put(map->buckets, map, key, value);
+  if ((float)map->size / (float)map->capacity >= map->load_factor) {
+    rehash(map);
   }
-  if (bucket_list_contains(bucket, map, key)) {
-    return;
-  }
-  struct HashMapEntry entry;
-  memset(&entry, 0, sizeof(struct HashMapEntry));
-  entry.key = malloc(map->key_size);
-  if (entry.key == NULL) {
-    return;
-  }
-  memcpy(entry.key, key, map->key_size);
-  if (map->value_size > 0) {
-    entry.value = malloc(map->value_size);
-    if (entry.value == NULL) {
-      return;
-    }
-    memcpy(entry.value, value, map->value_size);
-  }
-  doubly_linked_list_add_last(bucket, &entry);
-  map->size++;
 }
 
 struct HashMapEntry *hash_map_get_entry(struct HashMap *map, void *key) {
